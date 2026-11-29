@@ -1,0 +1,22 @@
+from fastapi import FastAPI,Depends
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+from app.database.database import get_db
+from app.routes.model_create import router as models_router
+from app.database.database import engine
+from app.model.model import Base, ModelVersion, User   
+
+Base.metadata.create_all(bind=engine)
+app=FastAPI()
+
+@app.get("/health/db")
+def db_health(db: Session = Depends(get_db)):
+    db.execute(text("SELECT 1"))
+    print("connected to Database")
+    return {"status": "connected"}
+
+@app.get("/")
+async def hellow():
+    return "hello"
+
+app.include_router(models_router)
