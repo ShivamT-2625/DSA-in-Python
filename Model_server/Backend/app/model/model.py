@@ -11,6 +11,7 @@ class User(Base):
     name = Column(String(100), nullable=False)
     email = Column(String(255), unique=True, nullable=False)
     api_key = Column(String(255),nullable=True)
+
     
 #For MVP i am making it for single owner stuff
 
@@ -26,4 +27,8 @@ class ModelVersion(Base):
     framework = Column(String, nullable=False)
     input_schema = Column(JSON, nullable=False)
     active = Column(Boolean, default=False)
+    helper_function = Column(Boolean,default=False,nullable=False)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+
+
+

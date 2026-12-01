@@ -3,6 +3,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.database.database import get_db
 from app.routes.model_create import router as models_router
+from app.routes.predict_api import router as predict_router
 from app.database.database import engine
 from app.model.model import Base, ModelVersion, User   
 
@@ -20,3 +21,4 @@ async def hellow():
     return "hello"
 
 app.include_router(models_router)
+app.include_router(predict_router)
