@@ -2,3 +2,5 @@
 .venv
 .env.production
 model_store
+__pycache__/
+*.py[cod]
