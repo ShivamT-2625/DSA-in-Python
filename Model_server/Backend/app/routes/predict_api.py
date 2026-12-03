@@ -1,7 +1,7 @@
 from pathlib import Path
 from tomllib import load
 from app.database.database import get_db
-from app.routes.model_create import NameParam
+from app.routes.model_api import NameParam
 from app.validation.schemas import PredictInput , ApiInput
 from sqlalchemy.orm import Session
 from app.core.versions import db_get_version
@@ -45,6 +45,4 @@ def predict_model(model_name: NameParam, body: PredictInput,
         "prediction": predicted.tolist(),
     }
 
-# def api_key_generate(email:email):
-    
-    
+

@@ -10,9 +10,9 @@ class User(Base):
     id = Column(Integer, primary_key=True)
     name = Column(String(100), nullable=False)
     email = Column(String(255), unique=True, nullable=False)
-    api_key = Column(String(255),nullable=True)
-
-    
+    keys = relationship("ApiKey", back_populates="user")
+    is_active = Column(Boolean , default =False)
+    # hashed_pwd = Column(String,nullable=False)
 #For MVP i am making it for single owner stuff
 
 class ModelVersion(Base):
@@ -31,4 +31,11 @@ class ModelVersion(Base):
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
 
-
+class API_KEY(Base):
+    __tablename__="api_key"
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    key_hash = Column(String, unique=True, nullable=False)
+    prefix = Column(String, nullable=False)
+    revoked = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    user = relationship("User", back_populates="keys")

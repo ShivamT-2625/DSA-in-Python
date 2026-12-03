@@ -16,4 +16,4 @@ class PredictInput(BaseModel):
 
 class ApiInput(BaseModel):
     input_api:list
-    
+

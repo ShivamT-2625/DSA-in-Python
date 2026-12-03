@@ -2,7 +2,8 @@ from fastapi import FastAPI,Depends
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.database.database import get_db
-from app.routes.model_create import router as models_router
+from app.routes.model_api import router as models_router
+from app.routes.auth_route import router as authrouter
 from app.routes.predict_api import router as predict_router
 from app.database.database import engine
 from app.model.model import Base, ModelVersion, User   
@@ -22,3 +23,4 @@ async def hellow():
 
 app.include_router(models_router)
 app.include_router(predict_router)
+app.include_router(authrouter)
